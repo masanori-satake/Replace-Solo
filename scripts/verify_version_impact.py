@@ -18,7 +18,12 @@ def get_base_commit():
         # Fallback: get the last version commit
         cmd = ["git", "log", "-1", "--format=%H", "projects/app/version.json"]
         result = subprocess.run(cmd, capture_output=True, text=True, check=True)
-        return result.stdout.strip()
+        # Compare against the parent of the last version-bump commit.
+        # Using the bump commit itself as the base makes the base version
+        # equal to the current version, so on push runs any fix/feat commit
+        # that landed after the bump commit (e.g. a review follow-up) is
+        # wrongly reported as "not bumped".
+        return result.stdout.strip() + "^"
     except subprocess.CalledProcessError:
         return None
 
