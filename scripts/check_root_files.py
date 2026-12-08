@@ -18,6 +18,7 @@ ALLOWED_ROOT_ITEMS = {
     "package-lock.json",
     "package.json",
     "scripts",
+    "store-listing",
     "projects",
     "node_modules",
     "releases",
