@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.15.8] - 2026-12-08
+
+### English
+
+- Reworked the README into the series-standard bilingual form: badges and a language switcher at the top, then the full English text followed by the full Japanese text with the same sections. The English text is new and states plainly that Replace-Solo is built mainly for Japanese text, uses kuromoji.js for word analysis, and has a Japanese-only UI. Wording was checked against the implementation (manifest host permissions and the side-panel UI). No functional change, and no store submission for this version.
+
+### 日本語
+
+- README をシリーズ標準の二言語形式に整えた。冒頭にバッヂと言語切替を置き、英語全文のあとに同じ節構成の日本語全文を続ける形にした。英語側は新規追加で、主に日本語テキスト向けであること、単語抽出に kuromoji.js を使うこと、画面（UI）が日本語のみであることを正直に書いた。文言は実装（manifest のホスト権限とサイドパネルの画面）と照合した。機能の変更はなく、この版はストアへ提出しない。
+
 ## [1.15.7] - 2026-12-08
 
 ### English
