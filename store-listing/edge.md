@@ -34,12 +34,12 @@ Bulk find & replace in Loop minutes and Copilot Pages. Dictionary fixes for Copi
 ### 日本語
 
 ```text
-Replace-Solo は、Microsoft Loop ページの議事録や会議メモ、Copilot Pages でテキストの一括検索・置換を行う Chrome 拡張機能です。標準機能では文字置換が行えない Loop ページで、Copilot 文字起こしの誤変換や人名・製品名の表記揺れを、辞書を使ってまとめて修正できます。
+Replace-Solo は、Microsoft Loop ページの議事録や会議メモ、Copilot Pages でテキストの一括検索・置換を行う Edge 拡張機能です。標準機能では文字置換が行えない Loop ページで、Copilot 文字起こしの誤変換や人名・製品名の表記揺れを、辞書を使ってまとめて修正できます。
 
 主な機能:
 ・Microsoft Loop 専用設計: ワンクリックで一括置換を行います。Copilot Pages（実体は Loop ページ）でも同じ一括置換が使えます。
 ・完全ローカル処理: 形態素解析を含め、すべてのテキスト処理をブラウザ内で完結します。外部サーバーへデータが送信されることはありません。
-・軽量かつ高精度な置換: キー入力エミュレーション技術により、Loop エディタの内部状態や取り消し履歴を壊さずに安全に文字を置き換えます。
+・軽量かつ高精度な置換: キー入力エミュレーション技術により、Loop エディタの内部状態や取り消し履歴を壊さずに安全に文字を置き換えます（置換方式によっては、取り消しで元に戻せない場合があります）。
 ・柔軟な辞書・単語管理: カスタム置換辞書をローカルに保持し、JSON 形式でのインポート/エクスポートに対応します。
 ・Copilot 連携プロンプト生成: 登録された辞書データを活用し、Microsoft 365 Copilot に文字起こしの誤り修正を指示するためのプロンプトをワンクリックで生成します。
 ・Material 3 デザインのサイドパネル UI。
@@ -57,7 +57,7 @@ Replace-Solo bulk-finds and replaces text in Microsoft Loop minutes and meeting 
 Key features:
 - Built for Microsoft Loop: one-click bulk replacement, also available in Copilot Pages (which are Loop pages under the hood).
 - Fully local processing: all text processing, including morphological analysis, runs inside your browser. No data is sent to external servers.
-- Lightweight, precise replacement: key-input emulation replaces text without breaking the Loop editor's internal state or undo history.
+- Lightweight, precise replacement: key-input emulation replaces text without breaking the Loop editor's internal state or undo history (depending on the replacement path, a replacement may not be undoable).
 - Flexible dictionary management: keep a custom replacement dictionary locally, with JSON import/export.
 - Copilot prompt generation: generate a prompt asking Microsoft 365 Copilot to fix transcription errors, based on your registered dictionary.
 - Material 3 side panel UI.
@@ -73,7 +73,7 @@ Microsoft Edge Add-ons（Partner Center）のプライバシー関連入力（�
 
 - 唯一の目的（日本語）: Microsoft Loop の議事録・会議メモと Copilot Pages で、辞書に基づくテキストの一括検索・置換をブラウザ内だけで行うこと。
 - Single purpose (English): Bulk find and replace text in Microsoft Loop minutes, meeting notes, and Copilot Pages, entirely within the browser, using a user dictionary.
-- データ収集の申告: ユーザーデータを収集しない（すべての区分で「収集しない」）。Loop 上のテキストは置換処理と形態素解析のためにメモリ上で一時的に利用されるのみで、外部送信も永続保存もされない。
+- データ収集の申告: ユーザーデータを収集しない（すべての区分で「収集しない」）。Loop 上のテキストは置換処理と形態素解析のためにメモリ上で一時的に利用されるのみで、外部送信されない。永続保存もされないが、利用者がデバッグ情報のダウンロードを明示的に実行した場合のみ、抽出したテキストを含む JSON ファイルが利用者の端末に保存される。
 - 保存先: 置換辞書は `chrome.storage.local` のみ。開発者を含む第三者はアクセスできない。
 - 外部通信: 一切ない。形態素解析辞書（kuromoji.js）も拡張機能内に同梱され、オフラインで動作する。アクセス解析・トラッキングもない。
 - リモートコード: 使用しない（同梱コードのみで動作）。
