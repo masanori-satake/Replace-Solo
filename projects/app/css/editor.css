@@ -15,6 +15,10 @@
   --m3-sys-light-on-error: #ffffff;
 }
 
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   margin: 0;
   padding: 0;
