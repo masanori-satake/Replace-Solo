@@ -705,6 +705,56 @@
       </div>
     </div>
 
+    <!-- 確認ダイアログ（editor.html と同型） -->
+    <div id="confirm-dialog" class="modal-overlay" style="z-index: 110">
+      <div class="modal-content confirm-modal">
+        <div class="modal-header">
+          <h2 class="m3-headline-small">確認</h2>
+        </div>
+        <div class="modal-body" style="padding: 0 24px 16px">
+          <p id="confirm-message" class="m3-body-medium"></p>
+        </div>
+        <div
+          class="modal-footer"
+          style="
+            padding: 8px 16px 16px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+          "
+        >
+          <button id="confirm-cancel" class="m3-button m3-button-text">
+            キャンセル
+          </button>
+          <button id="confirm-ok" class="m3-button m3-button-text error-text">
+            はい
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- アラートダイアログ（editor.html と同型） -->
+    <div id="alert-dialog" class="modal-overlay" style="z-index: 140">
+      <div class="modal-content confirm-modal">
+        <div class="modal-header">
+          <h2 class="m3-headline-small">注意</h2>
+        </div>
+        <div class="modal-body" style="padding: 0 24px 16px">
+          <p id="alert-message" class="m3-body-medium"></p>
+        </div>
+        <div
+          class="modal-footer"
+          style="
+            padding: 8px 16px 16px;
+            display: flex;
+            justify-content: flex-end;
+          "
+        >
+          <button id="alert-ok" class="m3-button m3-button-text">OK</button>
+        </div>
+      </div>
+    </div>
+
     <script src="../js/sidepanel.js"></script>
   </body>
 </html>
