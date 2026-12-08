@@ -10,6 +10,7 @@ ALLOWED_ROOT_ITEMS = {
     ".pre-commit-config.yaml",
     ".markdownlint.json",
     "AGENTS.md",
+    "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "SECURITY.md",

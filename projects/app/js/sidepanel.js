@@ -433,10 +433,62 @@ async function sendMessageToTab(tabId, message) {
   }
 }
 
+// 自前ダイアログ（editor.js の showConfirm / showAlert と同型）。
+// ブラウザ標準の confirm() / alert() は使わない。
+// showConfirm は「はい」で onOk、「キャンセル」で onCancel（省略可）を呼ぶ。
+// 辞書インポートのようにキャンセル側にも処理がある選択に使うため、
+// editor.js 版と違いキャンセル時のコールバックも受け取る。
+function showConfirm(message, onOk, onCancel) {
+  const dialog = document.getElementById("confirm-dialog");
+  const messageEl = document.getElementById("confirm-message");
+  const okBtn = document.getElementById("confirm-ok");
+  const cancelBtn = document.getElementById("confirm-cancel");
+
+  messageEl.textContent = message;
+  dialog.style.display = "flex";
+
+  const close = () => {
+    dialog.style.display = "none";
+    okBtn.removeEventListener("click", okHandler);
+    cancelBtn.removeEventListener("click", cancelHandler);
+  };
+
+  const okHandler = () => {
+    close();
+    if (onOk) onOk();
+  };
+  const cancelHandler = () => {
+    close();
+    if (onCancel) onCancel();
+  };
+
+  okBtn.addEventListener("click", okHandler);
+  cancelBtn.addEventListener("click", cancelHandler);
+}
+
+// onOk は「OK」を押した後に続けて行う処理（省略可）。
+// 標準 alert() が閉じるまで後続処理を止めていた箇所の順序を保つために使う。
+function showAlert(message, onOk) {
+  const dialog = document.getElementById("alert-dialog");
+  const messageEl = document.getElementById("alert-message");
+  const okBtn = document.getElementById("alert-ok");
+
+  messageEl.textContent = message;
+  dialog.style.display = "flex";
+
+  const okHandler = () => {
+    dialog.style.display = "none";
+    okBtn.removeEventListener("click", okHandler);
+    if (onOk) onOk();
+  };
+
+  okBtn.addEventListener("click", okHandler);
+}
+
 // UI Event Listeners
 document.getElementById("extract-btn").addEventListener("click", async () => {
   if (!tokenizer) {
-    alert("形態素解析エンジンの準備中です。少々お待ちください。");
+    showAlert("形態素解析エンジンの準備中です。少々お待ちください。");
     return;
   }
 
@@ -454,10 +506,10 @@ document.getElementById("extract-btn").addEventListener("click", async () => {
       }
     } catch (error) {
       console.error("Extraction failed:", error);
-      alert(error.message);
+      showAlert(error.message);
     }
   } else {
-    alert("操作対象のタブが見つかりません。");
+    showAlert("操作対象のタブが見つかりません。");
   }
 });
 
@@ -651,7 +703,7 @@ if (insertCopilotBtn) {
       }, 2000);
     } catch (err) {
       console.error("Failed to copy copilot prompt:", err);
-      alert("プロンプトのコピーに失敗しました。");
+      showAlert("プロンプトのコピーに失敗しました。");
     }
   });
 }
@@ -732,35 +784,47 @@ document.getElementById("import-json").addEventListener("click", () => {
           }
         }
 
-        if (confirm("辞書を上書きしますか？（キャンセルで追加）")) {
-          localDictionary = imported;
-        } else {
-          for (const [target, origins] of Object.entries(imported)) {
-            if (!Array.isArray(origins)) continue;
-            if (Object.prototype.hasOwnProperty.call(localDictionary, target)) {
-              localDictionary[target] = [
-                ...new Set([...localDictionary[target], ...origins]),
-              ];
-            } else {
-              localDictionary[target] = [...origins];
+        const applyImport = (overwrite) => {
+          if (overwrite) {
+            localDictionary = imported;
+          } else {
+            for (const [target, origins] of Object.entries(imported)) {
+              if (!Array.isArray(origins)) continue;
+              if (
+                Object.prototype.hasOwnProperty.call(localDictionary, target)
+              ) {
+                localDictionary[target] = [
+                  ...new Set([...localDictionary[target], ...origins]),
+                ];
+              } else {
+                localDictionary[target] = [...origins];
+              }
             }
           }
-        }
 
-        chrome.storage.local
-          .set({ dictionary: localDictionary })
-          .then(() => {
-            alert("インポートが完了しました。");
-            const extractBtn = document.getElementById("extract-btn");
-            if (extractBtn) extractBtn.click();
-          })
-          .catch((error) => {
-            console.error("Import save failed:", error);
-            alert("辞書の保存に失敗しました。");
-          });
+          chrome.storage.local
+            .set({ dictionary: localDictionary })
+            .then(() => {
+              // 完了通知を閉じてから抽出する（標準 alert 時代の順序を保つ）
+              showAlert("インポートが完了しました。", () => {
+                const extractBtn = document.getElementById("extract-btn");
+                if (extractBtn) extractBtn.click();
+              });
+            })
+            .catch((error) => {
+              console.error("Import save failed:", error);
+              showAlert("辞書の保存に失敗しました。");
+            });
+        };
+
+        showConfirm(
+          "辞書を上書きしますか？（キャンセルで追加）",
+          () => applyImport(true),
+          () => applyImport(false),
+        );
       } catch (err) {
         console.error("Import error:", err);
-        alert("インポートに失敗しました: " + err.message);
+        showAlert("インポートに失敗しました: " + err.message);
       }
     };
     reader.readAsText(file);
@@ -1187,7 +1251,7 @@ async function executeMultipleReplacements(replacements) {
       });
     } catch (error) {
       console.error("Replacement failed:", error);
-      alert(error.message);
+      showAlert(error.message);
     }
   }
 }
