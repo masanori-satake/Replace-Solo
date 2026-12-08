@@ -1,11 +1,13 @@
 # Replace-Solo - Microsoft Loop対応 テキスト一括検索・置換
 
-[![version](https://img.shields.io/badge/version-1.15.6-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.15.7-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/iblfnonogpkajjfjfljngdaclhdinlfb?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/replace-solo/iblfnonogpkajjfjfljngdaclhdinlfb)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: 100% Local](https://img.shields.io/badge/Privacy-100%25%20Local-brightgreen)](#-privacy--security)
 
 〜ブラウザ内で処理が完結するMicrosoft Loop専用の置換ツール〜
+
+ストア掲載文の正本: [store-listing/](store-listing/README.md)（Chrome / Edge）
 
 ## プロジェクト概要
 
