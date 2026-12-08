@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.15.9] - 2026-12-09
+
+### English
+
+- Reconciled the canonical store listing copy under `store-listing/` against the current Chrome Web Store and Microsoft Edge Add-ons text and recorded the result in the notes of `store-listing/chrome.md` and `store-listing/edge.md`. The short-description difference is the intended privacy-wording standardisation; the detailed description in the canonical copy still differs from the current store text, so the canonical copy is not yet submission-ready copy (a package submission does not overwrite the detailed description). No behaviour change, and no store submission for this version.
+
+### 日本語
+
+- `store-listing/` のストア掲載文正本を Chrome Web Store / Microsoft Edge Add-ons の現行文と照合し、結果を `store-listing/chrome.md`・`edge.md` の注記へ反映しました。短い説明の差異はプライバシー文言の標準化による意図した変更です。詳細説明は正本がストア現行文と異なるため、正本は未だ提出用文ではありません（パッケージ提出では詳細説明は上書きされません）。動作の変更はなく、この版はストアへ提出しません。
+
 ## [1.15.8] - 2026-12-08
 
 ### English
