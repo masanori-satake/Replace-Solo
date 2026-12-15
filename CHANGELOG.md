@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.15.11] - 2026-12-15
+
+### English
+
+- Added a PWA note to the canonical store listing copy (`store-listing/chrome.md` and `store-listing/edge.md`, Japanese and English detailed descriptions): Replace-Solo also works in Loop PWA (app) windows, where the same bulk replacement is available from an in-page panel when there is no side panel. The store listings will be updated after the Chrome 1.15.10 review and the Edge 1.15.9 certification finish. No behaviour change.
+
+### 日本語
+
+- 正本のストア掲載文（`store-listing/chrome.md`・`edge.md` の日英詳細説明）へ、Loop を PWA（アプリ）ウィンドウで開いた場合にも対応し、サイドパネルが無い環境ではページ内のパネルから同じ一括置換が使える旨を取り込みました。両ストアの掲載文への反映は、Chrome 1.15.10 の審査と Edge 1.15.9 の認証が終わった後に行います。動作の変更はありません。
+
 ## [1.15.10] - 2026-12-15
 
 ### English
