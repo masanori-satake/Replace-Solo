@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.15.10] - 2026-12-15
+
+### English
+
+- Recorded in `store-listing/chrome.md` and `store-listing/edge.md` that the Chrome Web Store submission of 1.15.9 was rejected for keyword spam (Yellow Argon): the flagged keyword list was in the store's current English detailed description, not in the canonical copy, whose Japanese and English detailed descriptions contain no keyword list. Before resubmitting, the dashboard detailed descriptions are to be replaced with the canonical text. No behaviour change.
+
+### 日本語
+
+- 1.15.9 の Chrome Web Store 提出がキーワードスパム（Yellow Argon）で却下されたことを `store-listing/chrome.md`・`edge.md` に記録しました。対象のキーワード列はストア現行の英語詳細説明にあったもので、正本の日英詳細説明には含まれていません。再提出前に、ダッシュボードの詳細説明を正本の文面へ差し替えます。動作の変更はありません。
+
 ## [1.15.9] - 2026-12-09
 
 ### English
