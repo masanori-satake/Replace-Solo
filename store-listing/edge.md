@@ -1,6 +1,6 @@
 # Replace-Solo — Microsoft Edge Add-ons 掲載文（正本）
 
-> 2026-12-09照合済み。短い説明は意図した変更（プライバシー文言の標準化）。詳細説明はストア現行文と異なり、正本は未だ提出用文ではない（パッケージ提出では詳細説明は上書きされない）。差異の要点: ストア現行文にある PWA 新機能の告知が正本に無く、英語の詳細説明は正本で新設したもの（ストア現行に対応文が無い）。
+> 2026-12-09照合済み。短い説明は意図した変更（プライバシー文言の標準化）。詳細説明はストア現行文と異なり、正本は未だ提出用文ではない（パッケージ提出では詳細説明は上書きされない）。差異の要点: PWA 対応の記述は正本へ取り込み済み（2026-12-15）。英語の詳細説明は正本で新設したもの（ストア現行に対応文が無い）。
 > 2026-12-15、Chrome 側の提出がキーワードスパム（Yellow Argon）で却下された（ストア現行の英語詳細説明にあるキーワード列が対象）。本ファイルの詳細説明（日英とも）にキーワード列は含まれていない。Edge 側も、次回提出前に Partner Center の詳細説明を本ファイルの文面へ差し替えること。
 > 掲載文を変更するときは、まず本ファイルを更新してからストア側へ反映してください。短い説明は `projects/app/_locales/` の説明文と一致させます。
 
@@ -43,6 +43,7 @@ Replace-Solo は、Microsoft Loop ページの議事録や会議メモ、Copilot
 ・軽量かつ高精度な置換: キー入力エミュレーション技術により、Loop エディタの内部状態や取り消し履歴を壊さずに安全に文字を置き換えます（置換方式によっては、取り消しで元に戻せない場合があります）。
 ・柔軟な辞書・単語管理: カスタム置換辞書をローカルに保持し、JSON 形式でのインポート/エクスポートに対応します。
 ・Copilot 連携プロンプト生成: 登録された辞書データを活用し、Microsoft 365 Copilot に文字起こしの誤り修正を指示するためのプロンプトをワンクリックで生成します。
+・Loop を PWA（アプリ）ウィンドウで開いた場合にも対応: サイドパネルが無い環境では、ページ内のパネルから同じ一括置換が使えます。
 ・Material 3 デザインのサイドパネル UI。
 
 プライバシー:
@@ -61,6 +62,7 @@ Key features:
 - Lightweight, precise replacement: key-input emulation replaces text without breaking the Loop editor's internal state or undo history (depending on the replacement path, a replacement may not be undoable).
 - Flexible dictionary management: keep a custom replacement dictionary locally, with JSON import/export.
 - Copilot prompt generation: generate a prompt asking Microsoft 365 Copilot to fix transcription errors, based on your registered dictionary.
+- Works in Loop PWA (app) windows too: where there is no side panel, the same bulk replacement is available from an in-page panel.
 - Material 3 side panel UI.
 
 Privacy:
