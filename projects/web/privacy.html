@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>プライバシーポリシー - Replace-Solo</title>
+    <title>Privacy Policy / プライバシーポリシー - Replace-Solo</title>
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -26,63 +26,199 @@
     </header>
 
     <main>
-      <h1>プライバシーポリシー</h1>
-
-      <section>
-        <h2>基本方針</h2>
+      <h1>Privacy Policy / プライバシーポリシー</h1>
+      <section lang="en">
+        <h2>English</h2>
         <p>
-          Replace-Solo（以下「本拡張機能」）は、ユーザーのプライバシーを最優先に考えて設計されています。
-          本拡張機能のすべての機能は、ユーザーのブラウザ内で完結するように設計されており、外部サーバーへのデータの送信は一切行いません。
+          Extension: Replace-Solo (100% Local) / Last updated: 2026-12-20 /
+          Developer: masanori-satake
+        </p>
+        <h3>1. Basic policy</h3>
+        <p>
+          Replace-Solo is a 100% Local extension. The developer does not collect
+          user data. The extension contains no telemetry, analytics,
+          advertising, or tracking.
+        </p>
+        <h3>2. Data handled and where it is stored</h3>
+        <p>
+          Text on the Microsoft Loop / Copilot Pages page you are editing is
+          read into memory to extract words, run morphological analysis with the
+          bundled kuromoji.js dictionary, highlight matches, and perform
+          replacements in the page. The most recently extracted text, its
+          tokens, and the extracted word list are kept in memory while the side
+          panel is open (for the debug download described below) and are not
+          written to storage.
+        </p>
+        <ul>
+          <li>
+            chrome.storage.local: your replacement dictionary (target wording
+            and the original wordings mapped to it), the highlight on/off
+            setting, and the prefer-Japanese setting.
+          </li>
+          <li>
+            Nothing is stored in chrome.storage.sync or IndexedDB, so the
+            dictionary and settings are not synced to other devices by this
+            extension.
+          </li>
+        </ul>
+        <p>
+          Only on your explicit action: dictionary export downloads your
+          dictionary as a JSON file to your device; the Copilot prompt button
+          copies a prompt built from your dictionary to your clipboard; and the
+          debug-info download (in the debug tab) saves a JSON file containing
+          the extension version, a timestamp, the most recently extracted page
+          text, its tokens, and the extracted word list to your device. None of
+          these is sent anywhere by the extension. Because the debug file
+          contains page text, please handle it as sensitive and delete it when
+          you no longer need it.
+        </p>
+        <h3>3. External transmission</h3>
+        <p>
+          None. The extension makes no network requests to external servers (no
+          fetch, XMLHttpRequest, or WebSocket to outside the extension; the only
+          fetch reads the extension&#x27;s own bundled version.json). Page text
+          and dictionary data are never transmitted to the developer or to any
+          external server by this extension, and the morphological-analysis
+          dictionary is bundled so analysis works offline. There is no relay
+          server.
+        </p>
+        <p>
+          Replacements edit the document in the page you are already editing.
+          How that document is saved and shared is governed by the Microsoft
+          service you are using, exactly as if you had typed the changes
+          yourself; the extension adds no transmission of its own.
+        </p>
+        <h3>4. Permissions and their purposes</h3>
+        <ul>
+          <li>
+            sidePanel — to display the replacement panel in the browser side
+            panel.
+          </li>
+          <li>
+            storage — to save the dictionary and settings listed in section 2 in
+            chrome.storage.local.
+          </li>
+          <li>
+            scripting / activeTab — to inject the content script into the
+            current tab if it is not already running, so text can be extracted,
+            highlighted, and replaced.
+          </li>
+          <li>
+            tabs — to identify the tab to operate on and to open or focus the
+            dictionary editor tab.
+          </li>
+          <li>
+            Host permissions https://loop.microsoft.com/*,
+            https://loop.cloud.microsoft/*, https://copilot.cloud.microsoft/*,
+            https://m365.cloud.microsoft/* — to run on Microsoft Loop and
+            Copilot Pages pages where replacement is performed.
+          </li>
+        </ul>
+        <h3>5. Retention and deletion</h3>
+        <p>
+          Extracted page text exists only in memory and disappears when the side
+          panel is closed. The dictionary and settings in chrome.storage.local
+          remain until you edit or delete them, uninstall the extension, or
+          delete the extension&#x27;s site data in the browser. Exported
+          dictionary files, copied prompts, and debug JSON files are outside the
+          extension and must be deleted where you saved them.
+        </p>
+        <h3>6. Disclosure to third parties</h3>
+        <p>
+          None. The developer does not receive your data, and no data is sold or
+          shared with third parties.
+        </p>
+        <h3>7. Changes to this policy</h3>
+        <p>
+          If this policy changes, the updated policy will be published on this
+          page and the last-updated date above will be revised.
+        </p>
+        <h3>8. Contact</h3>
+        <p>
+          Questions about this policy or the extension can be sent via GitHub
+          Issues: https://github.com/masanori-satake/Replace-Solo/issues
         </p>
       </section>
-
-      <section>
-        <h2>データの収集と利用</h2>
-        <h3>1. コンテンツデータ</h3>
+      <section lang="ja">
+        <h2>日本語</h2>
         <p>
-          本拡張機能が処理するMicrosoft
-          Loop上のテキストデータは、置換処理および形態素解析のために一時的にメモリ上で利用されます。
-          これらのデータが外部に送信されることはありません。永続的に保存されることもありませんが、利用者がデバッグ情報のダウンロードを明示的に実行した場合のみ、抽出したテキストを含む
-          JSON ファイルが利用者の端末に保存されます。
+          対象拡張機能：Replace-Solo（完全ローカル（100%
+          Local））／最終更新日：2026-12-20／開発者：masanori-satake
         </p>
-
-        <h3>2. 辞書データ</h3>
+        <h3>1. 基本方針</h3>
         <p>
-          ユーザーが登録した置換辞書データは、ブラウザのローカルストレージ（chrome.storage.local）に保存されます。
-          このデータはユーザーのデバイス内に留まり、開発者を含む第三者がアクセスすることはできません。
+          Replace-Solo は完全ローカル（100%
+          Local）の拡張機能です。開発者はユーザーデータを収集しません。本拡張機能にはテレメトリ、アクセス解析、広告、追跡の仕組みはありません。
         </p>
-
-        <h3>3. 利用状況のトラッキング</h3>
+        <h3>2. 扱うデータと保存場所</h3>
         <p>
-          本拡張機能には、Google
-          Analytics等のアクセス解析ツールや、ユーザーの行動を追跡する仕組みは一切含まれていません。
-          また、将来にわたってもこのようなトラッキング機能を追加することはありません。
+          編集中の Microsoft Loop／Copilot Pages
+          ページのテキストは、単語の抽出、同梱の kuromoji.js
+          辞書による形態素解析、一致箇所のハイライト、ページ内での置換のためにメモリへ読み取ります。直近に抽出したテキスト、そのトークン、抽出単語リストは、サイドパネルを開いている間メモリに保持されます（後述のデバッグダウンロードのため）が、ストレージへ書き込まれることはありません。
         </p>
-      </section>
-
-      <section>
-        <h2>外部への送信</h2>
+        <ul>
+          <li>
+            chrome.storage.local：置換辞書（置換後の表記と、それに対応付けた置換前の表記）、ハイライトのON/OFF設定、日本語優先の設定。
+          </li>
+          <li>
+            chrome.storage.sync や IndexedDB
+            には何も保存しないため、辞書や設定が本拡張機能によって他の端末へ同期されることはありません。
+          </li>
+        </ul>
         <p>
-          本拡張機能は、インターネット経由でいかなるデータも外部サーバーに送信しません。
-          形態素解析に使用する辞書（kuromoji.js）も拡張機能内に同梱されており、オフライン環境でも動作可能です。
+          明示的な操作のときにのみ、辞書のエクスポートは辞書を JSON
+          ファイルとして端末へダウンロードし、Copilot
+          プロンプトのボタンは辞書から作ったプロンプトをクリップボードへコピーし、デバッグ情報のダウンロード（デバッグタブ内）は拡張機能の版、時刻、直近に抽出したページテキスト、そのトークン、抽出単語リストを含む
+          JSON
+          ファイルを端末へ保存します。いずれも本拡張機能がどこかへ送信するものではありません。デバッグファイルにはページテキストが含まれるため、機密として扱い、不要になったら削除してください。
         </p>
-      </section>
-
-      <section>
-        <h2>お問い合わせ</h2>
+        <h3>3. 外部送信</h3>
         <p>
-          本プライバシーポリシーまたは本拡張機能に関するお問い合わせは、GitHubリポジトリのIssueよりお願いいたします。
+          ありません。本拡張機能は外部サーバーへネットワーク通信を行いません（拡張機能の外への
+          fetch、XMLHttpRequest、WebSocket はなく、fetch は同梱の version.json
+          を読むだけです）。ページテキストや辞書データが本拡張機能によって開発者や外部サーバーへ送信されることはなく、形態素解析の辞書は同梱されているため解析はオフラインで動作します。中継サーバーもありません。
         </p>
-      </section>
-
-      <section>
-        <p
-          style="
-            font-size: 0.875rem;
-            color: var(--m3-sys-light-on-surface-variant);
-          "
-        >
-          制定日：2026年4月11日
+        <p>
+          置換は、編集中のページ内の文書を書き換えます。その文書の保存・共有の扱いは、使用中の
+          Microsoft
+          サービスの定めどおりであり、利用者自身が入力して直した場合と同じです。本拡張機能が独自の送信を加えることはありません。
+        </p>
+        <h3>4. 権限の利用目的</h3>
+        <ul>
+          <li>sidePanel：サイドパネルに置換パネルを表示するため。</li>
+          <li>
+            storage：第2節の辞書と設定を chrome.storage.local に保存するため。
+          </li>
+          <li>
+            scripting／activeTab：コンテンツスクリプトが未実行の場合に現在のタブへ注入し、テキストの抽出、ハイライト、置換を行うため。
+          </li>
+          <li>
+            tabs：操作対象のタブを特定し、辞書エディタのタブを開く／前面に出すため。
+          </li>
+          <li>
+            ホスト権限
+            https://loop.microsoft.com/*、https://loop.cloud.microsoft/*、https://copilot.cloud.microsoft/*、https://m365.cloud.microsoft/*：置換を行う
+            Microsoft Loop と Copilot Pages のページで動作するため。
+          </li>
+        </ul>
+        <h3>5. 保持と削除</h3>
+        <p>
+          抽出したページテキストはメモリ内だけに存在し、サイドパネルを閉じると消えます。chrome.storage.local
+          の辞書と設定は、編集・削除するか、拡張機能をアンインストールするか、ブラウザで拡張機能のサイトデータを削除するまで残ります。エクスポートした辞書ファイル、コピーしたプロンプト、デバッグ
+          JSON ファイルは拡張機能の管理外のため、保存先で削除してください。
+        </p>
+        <h3>6. 第三者提供</h3>
+        <p>
+          ありません。開発者がデータを受け取ることはなく、第三者へ販売・提供することもありません。
+        </p>
+        <h3>7. ポリシーの変更</h3>
+        <p>
+          本ポリシーを変更する場合は、本ページを更新し、冒頭の最終更新日を改めます。
+        </p>
+        <h3>8. 問い合わせ</h3>
+        <p>
+          本ポリシーまたは本拡張機能に関する問い合わせは、GitHub
+          Issues（https://github.com/masanori-satake/Replace-Solo/issues）へお願いいたします。
         </p>
       </section>
     </main>
